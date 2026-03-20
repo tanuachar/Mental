@@ -1,0 +1,248 @@
+@model List<ChatMessage>
+@{
+    ViewData["Title"] = "Crisis Support Chat";
+}
+
+<div class="row">
+    <div class="col-12">
+        <div class="alert alert-warning" role="alert">
+            <h4 class="alert-heading">
+                <i class="fas fa-exclamation-triangle"></i> Crisis Support Chat
+            </h4>
+            <p><strong>If you're in immediate danger, please call emergency services: 911</strong></p>
+            <p>For crisis support: <strong>988</strong> | Text HOME to <strong>741741</strong></p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-comments"></i> Crisis Support Chat
+                </h5>
+                <small>This is a supportive chat service. For immediate emergencies, call 911.</small>
+            </div>
+            <div class="card-body">
+                <!-- Chat Messages Display -->
+                <div id="chatMessages" style="height: 400px; overflow-y: auto; border: 1px solid #eee; padding: 15px; margin-bottom: 15px; border-radius: 8px; background-color: #f8f9fa;">
+                    @if (Model.Any())
+                    {
+                        @foreach (var message in Model)
+                        {
+                            <div class="mb-3">
+                                <!-- User Message -->
+                                <div class="d-flex justify-content-end mb-2">
+                                    <div class="bg-primary text-white p-2 rounded" style="max-width: 70%;">
+                                        <small class="text-white-50">You - @message.MessageTime.ToString("HH:mm")</small>
+                                        <div>@message.Message</div>
+                                        @if (message.IsUrgent)
+                                        {
+                                            <span class="badge bg-warning text-dark">Urgent</span>
+                                        }
+                                    </div>
+                                </div>
+                                
+                                <!-- Response Message -->
+                                @if (!string.IsNullOrEmpty(message.Response))
+                                {
+                                    <div class="d-flex justify-content-start">
+                                        <div class="bg-light border p-2 rounded" style="max-width: 70%;">
+                                            <small class="text-muted">Support - @message.MessageTime.ToString("HH:mm")</small>
+                                            <div style="white-space: pre-line;">@message.Response</div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="text-center text-muted">
+                            <i class="fas fa-comments fa-3x mb-3"></i>
+                            <p>Start a conversation. We're here to support you.</p>
+                        </div>
+                    }
+                </div>
+
+                <!-- Chat Input Form -->
+                <form id="chatForm">
+                    <div class="row">
+                        <div class="col-9">
+                            <textarea id="messageInput" class="form-control" rows="2" placeholder="Type your message here..." required></textarea>
+                        </div>
+                        <div class="col-3">
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="urgentCheck">
+                                <label class="form-check-label" for="urgentCheck">
+                                    <small>Urgent</small>
+                                </label>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="fas fa-paper-plane"></i> Send
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <div id="sendingIndicator" class="text-center mt-2" style="display: none;">
+                    <div class="spinner-border spinner-border-sm text-primary" role="status">
+                        <span class="visually-hidden">Sending...</span>
+                    </div>
+                    <small class="text-muted ms-2">Sending message...</small>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <!-- Crisis Resources -->
+        <div class="card shadow mb-3">
+            <div class="card-header bg-warning">
+                <h6 class="mb-0"><i class="fas fa-phone"></i> Immediate Help</h6>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <strong>Emergency:</strong><br>
+                    <a href="tel:911" class="btn btn-danger btn-sm">
+                        <i class="fas fa-phone"></i> Call 911
+                    </a>
+                </div>
+                <div class="mb-3">
+                    <strong>Crisis Hotline:</strong><br>
+                    <a href="tel:988" class="btn btn-primary btn-sm">
+                        <i class="fas fa-phone"></i> Call 988
+                    </a>
+                </div>
+                <div>
+                    <strong>Crisis Text:</strong><br>
+                    <small>Text <strong>HOME</strong> to <strong>741741</strong></small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Support Tips -->
+        <div class="card shadow">
+            <div class="card-header bg-info text-white">
+                <h6 class="mb-0"><i class="fas fa-heart"></i> You're Not Alone</h6>
+            </div>
+            <div class="card-body">
+                <ul class="small mb-0">
+                    <li>Take deep breaths</li>
+                    <li>Reach out to someone you trust</li>
+                    <li>Focus on the present moment</li>
+                    <li>Remember: This feeling will pass</li>
+                    <li>Professional help is available</li>
+                </ul>
+                <div class="mt-3">
+                    <a asp-controller="Professional" asp-action="FindProfessional" class="btn btn-info btn-sm">
+                        <i class="fas fa-user-md"></i> Find Professional Help
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+
+            function scrollToBottom() {
+                $('#chatMessages').scrollTop($('#chatMessages')[0].scrollHeight);
+            }
+
+            scrollToBottom();
+
+            $('#chatForm').on('submit', function(e) {
+                e.preventDefault();
+
+                var message = $('#messageInput').val().trim();
+                var isUrgent = $('#urgentCheck').is(':checked');
+
+                if (message === '') {
+                    alert('Please enter a message');
+                    return;
+                }
+
+                $('#sendingIndicator').show();
+
+                $.post('@Url.Action("SendMessage", "Chat")', {
+                    message: message,
+                    isUrgent: isUrgent
+                })
+                .done(function(data) {
+                    if (data.success) {
+
+                        // ✅ NEW LOGIC ADDED HERE
+                        var botReply = data.response;
+
+                        if (
+                            botReply.toLowerCase().includes("help") ||
+                            botReply.toLowerCase().includes("professional") ||
+                            botReply.toLowerCase().includes("contact") ||
+                            botReply.toLowerCase().includes("support")
+                        ) {
+                            botReply += `
+                                <br>
+                                <a href="tel:18005990019" class="btn btn-danger btn-sm mt-2">
+                                    📞 Call Now
+                                </a>
+                                <button onclick="confirmCall()" class="btn btn-warning btn-sm mt-2 ms-2">
+                                    ⚠️ Emergency Call
+                                </button>
+                            `;
+                        }
+
+                        var userMessageHtml = `
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-end mb-2">
+                                    <div class="bg-primary text-white p-2 rounded" style="max-width: 70%;">
+                                        <small class="text-white-50">You - ${data.time}</small>
+                                        <div>${message}</div>
+                                        ${isUrgent ? '<span class="badge bg-warning text-dark">Urgent</span>' : ''}
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-start">
+                                    <div class="bg-light border p-2 rounded" style="max-width: 70%; white-space: pre-line;">
+                                        <small class="text-muted">Support - ${data.time}</small>
+                                        <div>${botReply}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+
+                        $('#chatMessages').append(userMessageHtml);
+                        scrollToBottom();
+
+                        $('#messageInput').val('');
+                        $('#urgentCheck').prop('checked', false);
+
+                    } else {
+                        alert('Error: ' + (data.error || 'Failed to send message'));
+                    }
+                })
+                .fail(function() {
+                    alert('Network error. Please try again.');
+                })
+                .always(function() {
+                    $('#sendingIndicator').hide();
+                });
+            });
+
+            $('#messageInput').on('input', function() {
+                this.style.height = 'auto';
+                this.style.height = (this.scrollHeight) + 'px';
+            });
+
+        });
+
+        // ✅ NEW FUNCTION ADDED
+        function confirmCall() {
+            if (confirm("Do you want to call emergency support now?")) {
+                window.location.href = "tel:18005990019";
+            }
+        }
+    </script>
+}

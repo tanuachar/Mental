@@ -1,0 +1,124 @@
+@model List<Article>
+@{
+    ViewData["Title"] = "Mental Health Articles";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="mb-3">
+            <i class="fas fa-book-open text-primary"></i> Mental Health Articles
+        </h2>
+        <p class="lead text-muted">Expert insights and practical advice for your mental health journey</p>
+    </div>
+</div>
+
+<!-- Category Filter -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card bg-light">
+            <div class="card-body">
+                <h6><i class="fas fa-filter"></i> Browse by Category:</h6>
+                <div class="btn-group flex-wrap" role="group">
+                    <a href="@Url.Action("Index")" class="btn btn-outline-primary">All Articles</a>
+                    <a href="@Url.Action("ByCategory", new { category = "Anxiety" })" class="btn btn-outline-primary">Anxiety</a>
+                    <a href="@Url.Action("ByCategory", new { category = "Mindfulness" })" class="btn btn-outline-primary">Mindfulness</a>
+                    <a href="@Url.Action("ByCategory", new { category = "Sleep" })" class="btn btn-outline-primary">Sleep</a>
+                    <a href="@Url.Action("ByCategory", new { category = "Depression" })" class="btn btn-outline-primary">Depression</a>
+                    <a href="@Url.Action("ByCategory", new { category = "Stress" })" class="btn btn-outline-primary">Stress</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Articles Grid -->
+@if (Model.Any())
+{
+    <div class="row">
+        @foreach (var article in Model)
+        {
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-header bg-white border-0">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="badge bg-primary">@article.Category</span>
+                            <small class="text-muted">
+                                <i class="fas fa-clock"></i> @article.ReadTime min read
+                            </small>
+                        </div>
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">@article.Title</h5>
+                        <p class="card-text text-muted flex-grow-1">@article.Summary</p>
+                        <div class="mt-auto">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">
+                                    <i class="fas fa-user"></i> @article.Author
+                                </small>
+                                <small class="text-muted">
+                                    @article.PublishedDate.ToString("MMM dd, yyyy")
+                                </small>
+                            </div>
+                            <div class="mt-2">
+                                <a href="@Url.Action("Details", new { id = article.ArticleId })" class="btn btn-primary btn-sm">
+                                    <i class="fas fa-book-open"></i> Read Article
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="row">
+        <div class="col-12">
+            <div class="text-center py-5">
+                <i class="fas fa-book-open fa-5x text-muted mb-3"></i>
+                <h4 class="text-muted">No Articles Found</h4>
+                <p class="text-muted">
+                    @if (ViewBag.Category != null)
+                    {
+                        <span>No articles found in the "@ViewBag.Category" category.</span>
+                    }
+                    else
+                    {
+                        <span>No articles are currently available.</span>
+                    }
+                </p>
+                <a href="@Url.Action("Index")" class="btn btn-primary">
+                    <i class="fas fa-arrow-left"></i> View All Articles
+                </a>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Featured Resources Section -->
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card bg-light">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h5><i class="fas fa-lightbulb text-warning"></i> Need Immediate Support?</h5>
+                        <p class="mb-2">If you're struggling with your mental health, remember that help is available.</p>
+                    </div>
+                    <div class="col-md-4 text-md-end">
+                        @if (Context.Session.GetInt32("UserId") != null)
+                        {
+                            <a asp-controller="Chat" asp-action="CrisisChat" class="btn btn-danger me-2">
+                                <i class="fas fa-comments"></i> Crisis Chat
+                            </a>
+                        }
+                        <a asp-controller="Professional" asp-action="FindProfessional" class="btn btn-primary">
+                            <i class="fas fa-user-md"></i> Find Help
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

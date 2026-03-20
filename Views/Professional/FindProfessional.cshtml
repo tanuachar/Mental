@@ -1,0 +1,43 @@
+@model List<MentalHealthProfessional>
+@{
+    ViewData["Title"] = "Find Professional Help";
+}
+
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4">
+            <i class="fas fa-user-md text-primary"></i> Mental Health Professionals
+        </h2>
+        <p class="lead">Connect with qualified mental health professionals in your area.</p>
+    </div>
+</div>
+
+<div class="row">
+    @foreach (var professional in Model)
+    {
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 shadow">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-user-md"></i> @professional.Name
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Specialization:</strong> @professional.Specialization</p>
+                    <p><strong>Phone:</strong> <a href="tel:@professional.PhoneNumber">@professional.PhoneNumber</a></p>
+                    @if (!string.IsNullOrEmpty(professional.Email))
+                    {
+                        <p><strong>Email:</strong> <a href="mailto:@professional.Email">@professional.Email</a></p>
+                    }
+                    @if (!string.IsNullOrEmpty(professional.Address))
+                    {
+                        <p><strong>Address:</strong> @professional.Address, @professional.City</p>
+                    }
+                </div>
+                <div class="card-footer">
+                    <span class="badge bg-success">Available</span>
+                </div>
+            </div>
+        </div>
+    }
+</div>

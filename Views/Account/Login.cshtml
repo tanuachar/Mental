@@ -1,0 +1,81 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow">
+
+            <!-- HEADER -->
+            <div class="card-header bg-success text-white text-center">
+                <h3>
+                    <i class="fas fa-sign-in-alt"></i> Welcome Back
+                </h3>
+                <p class="mb-0">Sign in to your account</p>
+            </div>
+
+            <!-- BODY -->
+            <div class="card-body p-4">
+
+                <form asp-action="Login" method="post">
+
+                    <!-- VALIDATION -->
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <!-- EMAIL -->
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label">Email Address</label>
+                        <input asp-for="Email"
+                               class="form-control form-control-lg"
+                               placeholder="Enter your email" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <!-- PASSWORD -->
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label">Password</label>
+                        <input asp-for="Password"
+                               type="password"
+                               class="form-control form-control-lg"
+                               placeholder="Enter your password" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <!-- REMEMBER ME -->
+                    <div class="form-check mb-4">
+                        <input asp-for="RememberMe"
+                               class="form-check-input"
+                               type="checkbox" />
+                        <label asp-for="RememberMe" class="form-check-label">
+                            Remember me
+                        </label>
+                    </div>
+
+                    <!-- BUTTON -->
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </button>
+                    </div>
+
+                </form>
+
+                <!-- REGISTER LINK -->
+                <div class="text-center mt-3">
+                    <p>
+                        Don't have an account?
+                        <a asp-action="Register" class="text-decoration-none">
+                            Register here
+                        </a>
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,173 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h2>Welcome, @Model.UserName!</h2>
+        <p class="lead text-muted">Your Mental Health Dashboard</p>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Quick Stats -->
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-clipboard-list fa-3x text-primary mb-3"></i>
+                <h5 class="card-title">Total Assessments</h5>
+                <h2 class="text-primary">@Model.RecentAssessments.Count</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-heartbeat fa-3x text-success mb-3"></i>
+                <h5 class="card-title">Current Status</h5>
+                <h3 class="text-@(Model.SeverityLevel == "High" ? "danger" : Model.SeverityLevel == "Medium" ? "warning" : "success")">
+                    @Model.SeverityLevel
+                </h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-calendar-check fa-3x text-info mb-3"></i>
+                <h5 class="card-title">Last Assessment</h5>
+                @if (Model.LastSeverityScore > 0)
+                {
+    <p><strong>Last Score:</strong> @Model.LastSeverityScore out of 20</p>
+
+                }
+                <p class="text-muted small">@Model.LastAssessmentDate.ToString("MMM dd, yyyy")</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recommended Strategies -->
+@if (Model.RecommendedStrategies.Any())
+{
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-lightbulb"></i> Recommended Coping Strategies</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        @foreach (var strategy in Model.RecommendedStrategies.Take(3))
+                        {
+                            <div class="col-md-4 mb-3">
+                                <div class="card h-100 border-primary">
+                                    <div class="card-body">
+                                        <h6 class="card-title text-primary">@strategy.Title</h6>
+                                        <p class="card-text small">@strategy.Description</p>
+                                        <span class="badge bg-secondary">@strategy.Category</span>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Quick Actions -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card shadow-sm">
+            <div class="card-header bg-light">
+                <h5 class="mb-0"><i class="fas fa-tasks"></i> Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2 d-md-flex">
+                    <a asp-controller="Assessment" asp-action="TakeAssessment" class="btn btn-primary">
+                        <i class="fas fa-clipboard-list"></i> Take New Assessment
+                    </a>
+                    <a asp-controller="Chat" asp-action="CrisisChat" class="btn btn-danger">
+                        <i class="fas fa-comments"></i> Crisis Chat
+                    </a>
+                    <a asp-controller="Article" asp-action="Index" class="btn btn-info">
+                        <i class="fas fa-book-open"></i> Read Articles
+                    </a>
+                    <a asp-controller="Professional" asp-action="FindProfessional" class="btn btn-success">
+                        <i class="fas fa-user-md"></i> Find Professional Help
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Assessments -->
+@if (Model.RecentAssessments.Any())
+{
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0"><i class="fas fa-history"></i> Recent Assessments</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Mood</th>
+                                    <th>Stress</th>
+                                    <th>Sleep</th>
+                                    <th>Anxiety</th>
+                                    <th>Score</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var assessment in Model.RecentAssessments)
+                                {
+                                    var severityLevel = assessment.SeverityScore >= 20 ? "High" : assessment.SeverityScore >= 12 ? "Medium" : "Low";
+                                    <tr>
+                                        <td>@assessment.AssessmentDate.ToString("MMM dd, yyyy")</td>
+                                        <td>@assessment.MoodLevel/5</td>
+                                        <td>@assessment.StressLevel/5</td>
+                                        <td>@assessment.SleepQuality/5</td>
+                                        <td>@assessment.AnxietyLevel/5</td>
+                                        <td><strong>@assessment.SeverityScore</strong>/20</td>
+                                        <td>
+                                            <span class="badge bg-@(severityLevel == "High" ? "danger" : severityLevel == "Medium" ? "warning" : "success")">
+                                                @severityLevel
+                                            </span>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="row">
+        <div class="col-12">
+            <div class="alert alert-info text-center">
+                <i class="fas fa-info-circle fa-2x mb-3"></i>
+                <h5>No Assessments Yet</h5>
+                <p>Start by taking your first mental health assessment to get personalized recommendations.</p>
+                <a asp-controller="Assessment" asp-action="TakeAssessment" class="btn btn-primary">
+                    <i class="fas fa-clipboard-list"></i> Take Assessment Now
+                </a>
+            </div>
+        </div>
+    </div>
+}

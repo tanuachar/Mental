@@ -1,0 +1,19 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["hi", "hello", "hey"],
+      "responses": ["Hello! How are you feeling today?"]
+    },
+    {
+      "tag": "stress",
+      "patterns": ["stressed", "tired", "pressure"],
+      "responses": ["I'm here for you. Do you want to talk about it?"]
+    },
+    {
+      "tag": "sad",
+      "patterns": ["sad", "depressed", "unhappy"],
+      "responses": ["I'm really sorry you're feeling this way. You're not alone."]
+    }
+  ]
+}

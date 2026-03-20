@@ -1,0 +1,137 @@
+@model Article
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <!-- Article Header -->
+        <div class="mb-4">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                        <a asp-action="Index"><i class="fas fa-book-open"></i> Articles</a>
+                    </li>
+                    <li class="breadcrumb-item">
+                        <a asp-action="ByCategory" asp-route-category="@Model.Category">@Model.Category</a>
+                    </li>
+                    <li class="breadcrumb-item active" aria-current="page">@Model.Title</li>
+                </ol>
+            </nav>
+        </div>
+
+        <!-- Article Content -->
+        <article class="card shadow">
+            <div class="card-header bg-white border-0 pt-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="badge bg-primary fs-6">@Model.Category</span>
+                    <div class="text-muted small">
+                        <i class="fas fa-clock"></i> @Model.ReadTime minute read
+                    </div>
+                </div>
+                
+                <h1 class="card-title h2 mb-3">@Model.Title</h1>
+                
+                <div class="d-flex justify-content-between align-items-center text-muted">
+                    <div>
+                        <i class="fas fa-user"></i> By <strong>@Model.Author</strong>
+                    </div>
+                    <div>
+                        <i class="fas fa-calendar"></i> @Model.PublishedDate.ToString("MMMM dd, yyyy")
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-body">
+                <div class="article-content" style="line-height: 1.8; font-size: 1.1rem;">
+                    @Html.Raw(Model.Content.Replace("\n", "<br>"))
+                </div>
+            </div>
+            
+            <div class="card-footer bg-light">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <div class="small text-muted">
+                            <i class="fas fa-info-circle"></i> 
+                            This article is for educational purposes and not a substitute for professional medical advice.
+                        </div>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <a asp-action="Index" class="btn btn-outline-primary btn-sm">
+                            <i class="fas fa-arrow-left"></i> Back to Articles
+                        </a>
+                        @if (Context.Session.GetInt32("UserId") != null)
+                        {
+                            <a asp-controller="Assessment" asp-action="TakeAssessment" class="btn btn-primary btn-sm ms-2">
+                                <i class="fas fa-clipboard-list"></i> Take Assessment
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- Related Articles or Call to Action -->
+        <div class="mt-4">
+            <div class="card bg-primary text-white">
+                <div class="card-body text-center">
+                    <h5><i class="fas fa-heart"></i> Need Support?</h5>
+                    <p class="mb-3">If this article resonated with you or if you're struggling, remember that support is available.</p>
+                    <div>
+                        @if (Context.Session.GetInt32("UserId") != null)
+                        {
+                            <a asp-controller="Chat" asp-action="CrisisChat" class="btn btn-light me-2">
+                                <i class="fas fa-comments"></i> Crisis Chat
+                            </a>
+                            <a asp-controller="Assessment" asp-action="TakeAssessment" class="btn btn-outline-light me-2">
+                                <i class="fas fa-clipboard-list"></i> Take Assessment
+                            </a>
+                        }
+                        <a asp-controller="Professional" asp-action="FindProfessional" class="btn btn-outline-light">
+                            <i class="fas fa-user-md"></i> Find Professional Help
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Emergency Contact Box -->
+        <div class="mt-4">
+            <div class="alert alert-warning" role="alert">
+                <h6><i class="fas fa-exclamation-triangle"></i> Crisis Support</h6>
+                <p class="mb-2">If you're having thoughts of self-harm or suicide, please reach out immediately:</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="tel:988" class="btn btn-danger btn-sm">
+                        <i class="fas fa-phone"></i> Call 988
+                    </a>
+                    <span class="btn btn-outline-secondary btn-sm">
+                        <i class="fas fa-comments"></i> Text HOME to 741741
+                    </span>
+                    @if (Context.Session.GetInt32("UserId") != null)
+                    {
+                        <a asp-controller="Chat" asp-action="CrisisChat" class="btn btn-warning btn-sm">
+                            <i class="fas fa-comments"></i> Crisis Chat
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Smooth scrolling for anchor links
+        $(document).ready(function() {
+            $('a[href^="#"]').on('click', function(event) {
+                var target = $(this.getAttribute('href'));
+                if (target.length) {
+                    event.preventDefault();
+                    $('html, body').stop().animate({
+                        scrollTop: target.offset().top - 100
+                    }, 1000);
+                }
+            });
+        });
+    </script>
+}

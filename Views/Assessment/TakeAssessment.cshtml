@@ -1,0 +1,221 @@
+@model AssessmentViewModel
+@{
+    ViewData["Title"] = "Mental Health Assessment";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white text-center">
+                <h3><i class="fas fa-clipboard-list"></i> Mental Health Assessment</h3>
+                <p class="mb-0">Please answer honestly for the best recommendations</p>
+            </div>
+            <div class="card-body p-4">
+                <div class="alert alert-info" role="alert">
+                    <i class="fas fa-info-circle"></i>
+                    <strong>Important:</strong> This assessment is confidential and designed to help provide you with personalized mental health support strategies.
+                </div>
+
+                <form asp-action="TakeAssessment" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    
+                    <!-- Mood Level -->
+                    <div class="mb-4">
+                        <label asp-for="MoodLevel" class="form-label h5"></label>
+                        <div class="form-text mb-3">Rate from 1 (Very Poor) to 5 (Excellent)</div>
+                        <div class="d-flex justify-content-between">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" asp-for="MoodLevel" value="1" id="mood1" />
+                                <label class="form-check-label" for="mood1">
+                                    <span class="badge bg-danger">1 - Very Poor</span>
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" asp-for="MoodLevel" value="2" id="mood2" />
+                                <label class="form-check-label" for="mood2">
+                                    <span class="badge bg-warning">2 - Poor</span>
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" asp-for="MoodLevel" value="3" id="mood3" />
+                                <label class="form-check-label" for="mood3">
+                                    <span class="badge bg-secondary">3 - Average</span>
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" asp-for="MoodLevel" value="4" id="mood4" />
+                                <label class="form-check-label" for="mood4">
+                                    <span class="badge bg-info">4 - Good</span>
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" asp-for="MoodLevel" value="5" id="mood5" />
+                                <label class="form-check-label" for="mood5">
+                                    <span class="badge bg-success">5 - Excellent</span>
+                                </label>
+                            </div>
+                        </div>
+                        <span asp-validation-for="MoodLevel" class="text-danger"></span>
+                    </div>
+
+                    <!-- Stress Level -->
+                    <div class="mb-4">
+                        <label asp-for="StressLevel" class="form-label h5"></label>
+                        <div class="form-text mb-3">Rate from 1 (Not Stressed) to 5 (Extremely Stressed)</div>
+                        <div class="d-flex justify-content-between">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" asp-for="StressLevel" value="1" id="stress1" />
+                                <label class="form-check-label" for="stress1">
+                                    <span class="badge bg-success">1 - Not Stressed</span>
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" asp-for="StressLevel" value="2" id="stress2" />
+                                <label class="form-check-label" for="stress2">
+                                    <span class="badge bg-info">2 - Mild</span>
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" asp-for="StressLevel" value="3" id="stress3" />
+                                <label class="form-check-label" for="stress3">
+                                    <span class="badge bg-warning">3 - Moderate</span>
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" asp-for="StressLevel" value="4" id="stress4" />
+                                <label class="form-check-label" for="stress4">
+                                    <span class="badge bg-warning">4 - High</span>
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" asp-for="StressLevel" value="5" id="stress5" />
+                                <label class="form-check-label" for="stress5">
+                                    <span class="badge bg-danger">5 - Extremely Stressed</span>
+                                </label>
+                            </div>
+                        </div>
+                        <span asp-validation-for="StressLevel" class="text-danger"></span>
+                    </div>
+
+                    <!-- Sleep Quality -->
+                    <div class="mb-4">
+                        <label asp-for="SleepQuality" class="form-label h5"></label>
+                        <div class="form-text mb-3">Rate from 1 (Very Poor) to 5 (Excellent)</div>
+                        <div class="d-flex justify-content-between">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" asp-for="SleepQuality" value="1" id="sleep1" />
+                                <label class="form-check-label" for="sleep1">
+                                    <span class="badge bg-danger">1 - Very Poor</span>
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" asp-for="SleepQuality" value="2" id="sleep2" />
+                                <label class="form-check-label" for="sleep2">
+                                    <span class="badge bg-warning">2 - Poor</span>
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" asp-for="SleepQuality" value="3" id="sleep3" />
+                                <label class="form-check-label" for="sleep3">
+                                    <span class="badge bg-secondary">3 - Average</span>
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" asp-for="SleepQuality" value="4" id="sleep4" />
+                                <label class="form-check-label" for="sleep4">
+                                    <span class="badge bg-info">4 - Good</span>
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" asp-for="SleepQuality" value="5" id="sleep5" />
+                                <label class="form-check-label" for="sleep5">
+                                    <span class="badge bg-success">5 - Excellent</span>
+                                </label>
+                            </div>
+                        </div>
+                        <span asp-validation-for="SleepQuality" class="text-danger"></span>
+                    </div>
+
+                    <!-- Anxiety Level -->
+                    <div class="mb-4">
+                        <label asp-for="AnxietyLevel" class="form-label h5"></label>
+                        <div class="form-text mb-3">Rate from 1 (Not Anxious) to 5 (Extremely Anxious)</div>
+                        <div class="d-flex justify-content-between">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" asp-for="AnxietyLevel" value="1" id="anxiety1" />
+                                <label class="form-check-label" for="anxiety1">
+                                    <span class="badge bg-success">1 - Not Anxious</span>
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" asp-for="AnxietyLevel" value="2" id="anxiety2" />
+                                <label class="form-check-label" for="anxiety2">
+                                    <span class="badge bg-info">2 - Mild</span>
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" asp-for="AnxietyLevel" value="3" id="anxiety3" />
+                                <label class="form-check-label" for="anxiety3">
+                                    <span class="badge bg-warning">3 - Moderate</span>
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" asp-for="AnxietyLevel" value="4" id="anxiety4" />
+                                <label class="form-check-label" for="anxiety4">
+                                    <span class="badge bg-warning">4 - High</span>
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" asp-for="AnxietyLevel" value="5" id="anxiety5" />
+                                <label class="form-check-label" for="anxiety5">
+                                    <span class="badge bg-danger">5 - Extremely Anxious</span>
+                                </label>
+                            </div>
+                        </div>
+                        <span asp-validation-for="AnxietyLevel" class="text-danger"></span>
+                    </div>
+
+                    <!-- Suicidal Thoughts -->
+                    <div class="mb-4">
+                        <div class="alert alert-warning">
+                            <h5><i class="fas fa-exclamation-triangle"></i> Critical Question</h5>
+                            <div class="form-check mt-3">
+                                <input asp-for="SuicidalThoughts" class="form-check-input" type="checkbox" id="suicidalThoughts" />
+                                <label asp-for="SuicidalThoughts" class="form-check-label" for="suicidalThoughts">
+                                    <strong>I am having thoughts of self-harm or suicide</strong>
+                                </label>
+                            </div>
+                            <small class="form-text text-muted mt-2">
+                                <strong>If you check this box, you will be immediately directed to professional help resources.</strong>
+                            </small>
+                        </div>
+                        <span asp-validation-for="SuicidalThoughts" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a class="btn btn-secondary me-md-2" asp-controller="Home" asp-action="Dashboard">Cancel</a>
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-paper-plane"></i> Submit Assessment
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script>
+        // Add visual feedback for radio button selection
+        $(document).ready(function() {
+            $('input[type="radio"]').change(function() {
+                // Remove active class from all labels in the same group
+                $('input[name="' + this.name + '"]').next('label').removeClass('active');
+                // Add active class to selected label
+                $(this).next('label').addClass('active');
+            });
+        });
+    </script>
+}

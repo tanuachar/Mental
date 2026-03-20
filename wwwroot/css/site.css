@@ -1,0 +1,130 @@
+html {
+  font-size: 14px;
+  height: 100%;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+body {
+  height: 100%;
+  margin: 0;
+  background-color: #f8f9fa;
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* Custom styles for Mental Health Support System */
+.border-left-primary {
+    border-left: 4px solid #007bff !important;
+}
+
+.card-header h5 {
+    margin-bottom: 0;
+}
+
+.alert-heading {
+    font-weight: 600;
+}
+
+.btn-check:checked + .btn {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+    color: white;
+}
+
+.navbar-brand {
+    font-weight: 600;
+}
+
+.card {
+    transition: transform 0.2s;
+    border-radius: 12px;
+    border: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+/* Radio button styling */
+.form-check {
+    margin-bottom: 10px;
+}
+
+.form-check-input:checked + .form-check-label .badge {
+    transform: scale(1.1);
+    box-shadow: 0 0 10px rgba(0,123,255,.5);
+}
+
+.form-check-label {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.form-check-label:hover {
+    transform: translateY(-1px);
+}
+
+.form-check-label.active .badge {
+    transform: scale(1.15);
+    box-shadow: 0 0 15px rgba(0,123,255,.8);
+}
+
+/* Modern form styles */
+.form-control {
+    border-radius: 8px;
+    border: 1px solid #e0e6ed;
+    padding: 0.75rem;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: #80bdff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+/* Responsive design for radio buttons */
+@media (max-width: 768px) {
+    .d-flex.justify-content-between {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .form-check {
+        text-align: center;
+        margin-bottom: 15px;
+    }
+}
+
+/* Loading animation */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* Modern footer */
+.footer {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.footer a {
+    transition: color 0.3s ease;
+}
+
+.footer a:hover {
+    color: white !important;
+}
