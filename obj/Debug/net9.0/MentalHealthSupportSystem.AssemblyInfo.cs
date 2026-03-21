@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MentalHealthSupportSystem")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+25ccfec02bc7e2a3787bd005fc6e1b514e6b3f35")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1bfb251ebf21e4ba67f344b105c600baf55e1ebd")]
 [assembly: System.Reflection.AssemblyProductAttribute("MentalHealthSupportSystem")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MentalHealthSupportSystem")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
