@@ -343,3 +343,4 @@ C:\Users\tanua\OneDrive\Desktop\MentalHealthSupportSystem\MentalHealthSupportSys
 C:\Users\tanua\OneDrive\Desktop\MentalHealthSupportSystem\MentalHealthSupportSystem\obj\Debug\net9.0\MentalHealthSupportSystem.pdb
 C:\Users\tanua\OneDrive\Desktop\MentalHealthSupportSystem\MentalHealthSupportSystem\obj\Debug\net9.0\MentalHealthSupportSystem.genruntimeconfig.cache
 C:\Users\tanua\OneDrive\Desktop\MentalHealthSupportSystem\MentalHealthSupportSystem\obj\Debug\net9.0\ref\MentalHealthSupportSystem.dll
+C:\Users\tanua\OneDrive\Desktop\MentalHealthSupportSystem\MentalHealthSupportSystem\obj\Debug\net9.0\MentalHealthSupportSystem.sourcelink.json
